@@ -23,6 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $statement->close();
         if ($user && password_verify($password, $user['password'])) {
             session_regenerate_id(true);
+            $_SESSION['_csrf_token'] = bin2hex(random_bytes(32));
             unset($user['password']);
             $_SESSION['user'] = $user;
             header('Location: espaceperso/index.php');
