@@ -1,6 +1,4 @@
-<?php 
-    include('./scripts/config.php');
-?>
+
 <!DOCTYPE html>
 <html lang="fr">
   <head>
