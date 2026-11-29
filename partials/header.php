@@ -1,22 +1,35 @@
-<header>
-  <div class="logo">
-    <a href="index.php" aria-label="Blue Life Harmony - Accueil">
-      <img src="assets/img/logo.png" alt="Blue Life Harmony">
+<?php
+$activePage = basename($_SERVER['SCRIPT_NAME'] ?? 'index.php');
+$navItems = [
+    'index.php' => 'Accueil',
+    'about.php' => 'Notre démarche',
+    'blog.php' => 'Ressources',
+    'contact.php' => 'Contact',
+];
+?>
+<a class="skip-link" href="#main-content">Passer au contenu</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.php" aria-label="Blue Life Harmony, accueil">
+      <img src="assets/img/logo.png" alt="" width="52" height="52">
+      <span class="brand-name">Blue Life <strong>Harmony</strong></span>
     </a>
-    <p>Blue <span>Life</span> <span>Harmony</span></p>
-    <button class="burger-menu" type="button" aria-label="Ouvrir le menu" aria-expanded="false" onclick="toggleMenu()">
-      <span class="bar"></span>
-      <span class="bar"></span>
-      <span class="bar"></span>
+    <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="primary-navigation">
+      <span></span><span></span><span></span>
     </button>
+    <nav class="main-nav" id="primary-navigation" aria-label="Navigation principale">
+      <ul>
+        <?php foreach ($navItems as $page => $label): ?>
+          <li>
+            <a href="<?= htmlspecialchars($page, ENT_QUOTES, 'UTF-8') ?>"
+               <?= $activePage === $page ? 'aria-current="page"' : '' ?>>
+              <?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?>
+            </a>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+      <a class="nav-account" href="login.php">Espace personnel <span aria-hidden="true">↗</span></a>
+    </nav>
   </div>
-  <nav class="main-nav" aria-label="Navigation principale">
-    <ul class="list-nav">
-      <li><a href="index.php">Accueil</a></li>
-      <li><a href="about.php">Qui sommes-nous ?</a></li>
-      <li><a href="blog.php">Blog</a></li>
-      <li><a href="contact.php">Contact</a></li>
-      <li><a href="login.php">Espace personnel</a></li>
-    </ul>
-  </nav>
 </header>
+<script src="assets/js/index.js" defer></script>
