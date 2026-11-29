@@ -1,61 +1,31 @@
-<?php
-declare(strict_types=1);
-session_start();
-?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Des ressources pour mieux comprendre la neurodiversité, les environnements sensoriels et l'inclusion.">
-  <meta name="theme-color" content="#173b55">
-  <title>Ressources — Blue Life Harmony</title>
-  <link rel="icon" type="image/png" href="assets/img/logo.png">
-  <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/blog.css">
-</head>
-<body>
+<?php declare(strict_types=1); ?>
+<!DOCTYPE html><html lang="fr"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Un centre de ressources pour mieux comprendre l’autisme, la communication, les particularités sensorielles et l’inclusion.">
+<meta name="theme-color" content="#142b3a"><title>Centre de ressources — Blue Life Harmony</title><link rel="icon" type="image/png" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/css/main.css"><link rel="stylesheet" href="assets/css/blog.css"></head><body>
 <?php require __DIR__ . '/partials/header.php'; ?>
 <main id="main-content">
-  <section class="resources-hero">
-    <div class="container">
-      <span class="eyebrow">Le blog · Comprendre et partager</span>
-      <h1>Des ressources pour ouvrir le dialogue.</h1>
-      <p>Des pistes de réflexion pour mieux comprendre les différences, s’informer et contribuer à des environnements plus inclusifs.</p>
-    </div>
-  </section>
-  <section class="resources-section">
-    <div class="container">
-      <div class="article-grid">
-        <article class="resource-card">
-          <span class="card-kicker">Neurodiversité</span>
-          <h2>Changer de regard sur l’autisme</h2>
-          <p>La neurodiversité invite à reconnaître que les cerveaux humains ne fonctionnent pas tous de la même manière. Cette perspective encourage à considérer les différences sans réduire une personne à un diagnostic.</p>
-          <details class="resource-more"><summary>Lire la suite</summary><p>Changer de regard commence souvent par de petites attentions : écouter les personnes concernées, éviter les généralisations et reconnaître que les besoins de soutien peuvent varier d’une personne à l’autre. L’objectif n’est pas de nier les difficultés, mais de mieux comprendre le contexte dans lequel elles apparaissent et les adaptations qui peuvent aider.</p></details>
-        </article>
-        <article class="resource-card">
-          <span class="card-kicker">Environnement</span>
-          <h2>Penser aux sensibilités sensorielles</h2>
-          <p>Les sons, les lumières, les odeurs ou certaines textures peuvent être vécus différemment selon les personnes et les situations.</p>
-          <details class="resource-more"><summary>Lire la suite</summary><p>Un environnement plus attentif peut proposer des espaces calmes, prévenir des changements lorsque c’est possible et demander à la personne ce qui lui convient. Il n’existe pas de solution universelle : le plus utile reste de ne pas supposer et de prendre en compte les préférences exprimées.</p></details>
-        </article>
-        <article class="resource-card">
-          <span class="card-kicker">Communication</span>
-          <h2>Respecter le rythme de chacun</h2>
-          <p>La communication ne passe pas toujours par les mêmes codes. Le temps de réponse, le regard ou la manière de s’exprimer peuvent varier.</p>
-          <details class="resource-more"><summary>Lire la suite</summary><p>Donner du temps pour répondre, utiliser des consignes claires et vérifier que le message a été compris peut faciliter les échanges. Il est important de respecter les modes de communication de chacun et de ne pas interpréter trop vite un comportement.</p></details>
-        </article>
-        <article class="resource-card">
-          <span class="card-kicker">Inclusion</span>
-          <h2>Construire des espaces accueillants</h2>
-          <p>L’inclusion se joue dans les lieux que nous partageons : à l’école, au travail, dans les loisirs et dans la vie quotidienne.</p>
-          <details class="resource-more"><summary>Lire la suite</summary><p>Des informations préparées à l’avance, des consignes explicites, des choix possibles et une attitude ouverte aux ajustements peuvent réduire certains obstacles. Les personnes concernées doivent pouvoir participer aux décisions qui touchent leur quotidien.</p></details>
-        </article>
-      </div>
-      <p class="resources-note">Ces contenus sont proposés à titre informatif et ne remplacent pas les conseils d’un professionnel de santé ou d’un accompagnement adapté à chaque situation.</p>
-    </div>
-  </section>
+<section class="resources-hero"><div class="container"><span class="eyebrow">La bibliothèque Blue Life Harmony</span><h1>Des ressources pour <em>comprendre</em> et avancer.</h1><p>Explorez les grands thèmes de l’autisme, découvrez des repères pratiques et retrouvez des organismes de référence pour approfondir vos recherches.</p><div class="resource-count"><span>01</span> COMPRENDRE <i></i><span>02</span> S’INFORMER <i></i><span>03</span> AGIR</div></div></section>
+<section class="resources-section"><div class="container">
+<div class="resource-tools" aria-label="Rechercher dans les ressources"><label class="search-label" for="resource-search">Rechercher un sujet</label><input id="resource-search" class="resource-search" type="search" placeholder="Ex. : sensorialité, école, communication…" autocomplete="off">
+<div class="filter-row" role="group" aria-label="Filtrer par thème"><button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">Tout voir</button><button type="button" class="filter-chip" data-filter="comprendre" aria-pressed="false">Comprendre</button><button type="button" class="filter-chip" data-filter="quotidien" aria-pressed="false">Vie quotidienne</button><button type="button" class="filter-chip" data-filter="parcours" aria-pressed="false">Parcours de vie</button><button type="button" class="filter-chip" data-filter="inclusion" aria-pressed="false">Inclusion</button></div><p class="result-count" id="resource-result-count" aria-live="polite">6 ressources affichées</p></div>
+<div class="article-grid" id="resource-grid">
+<article class="resource-card resource-featured" data-category="comprendre" data-search="autisme tsa neurodéveloppement fonctionnement spectre singularités diagnostic"><span class="card-kicker">01 · Les bases</span><h2>Comprendre le trouble du spectre de l’autisme</h2><p>Le TSA fait partie des troubles du neurodéveloppement. Les expériences, les capacités et les besoins de soutien sont très différents d’une personne à l’autre.</p><details class="resource-more"><summary>Quelques repères</summary><p>Le terme « spectre » rappelle la diversité des profils. Les caractéristiques peuvent concerner la communication et les interactions sociales, ainsi que des intérêts ou comportements répétitifs ou restreints. Une personne ne se résume toutefois jamais à ces caractéristiques. Le diagnostic relève d’une évaluation par des professionnels compétents.</p></details><a class="source-link" href="https://www.has-sante.fr/jcms/p_3448980/fr/trouble-du-spectre-de-l-autisme-interventions-et-parcours-de-vie-de-l-enfant-et-de-l-adolescent" target="_blank" rel="noopener noreferrer">Recommandations de la HAS ↗</a></article>
+<article class="resource-card" data-category="quotidien" data-search="sensorialité sons lumières bruit odeurs textures environnement calme"><span class="card-kicker">02 · Sensorialité</span><h2>Prendre en compte les particularités sensorielles</h2><p>Les sons, les lumières, les odeurs, les textures ou les mouvements peuvent être vécus de manière différente selon les personnes et les situations.</p><details class="resource-more"><summary>Des ajustements possibles</summary><p>Demander à la personne ce qui l’aide, prévenir les changements quand c’est possible, proposer un endroit plus calme ou réduire certaines stimulations peuvent être des pistes. Il n’existe pas de solution universelle : les préférences individuelles sont le meilleur point de départ.</p></details><span class="resource-tag">Environnement</span></article>
+<article class="resource-card" data-category="comprendre" data-search="communication échanges langage consignes communication alternative améliorée CAA"><span class="card-kicker">03 · Communication</span><h2>Respecter les différentes façons de communiquer</h2><p>La communication ne passe pas toujours par la parole. Les supports, les gestes, les images ou les outils numériques peuvent avoir une place importante.</p><details class="resource-more"><summary>À garder en tête</summary><p>Parler clairement, laisser un temps de réponse, éviter les sous-entendus et demander quel mode de communication convient à la personne sont des gestes utiles. La communication alternative et améliorée (CAA) peut être envisagée lorsqu’elle répond aux besoins de la personne, sans prérequis à son utilisation.</p></details><a class="source-link" href="https://www.has-sante.fr/jcms/p_3448980/fr/trouble-du-spectre-de-l-autisme-interventions-et-parcours-de-vie-de-l-enfant-et-de-l-adolescent" target="_blank" rel="noopener noreferrer">Voir les repères HAS ↗</a></article>
+<article class="resource-card" data-category="quotidien" data-search="quotidien organisation prévisibilité repères visuels transitions temps autonomie"><span class="card-kicker">04 · Au quotidien</span><h2>Créer des repères sans rigidifier le quotidien</h2><p>Une information claire et anticipée peut aider certaines personnes à se préparer aux transitions ou aux changements.</p><details class="resource-more"><summary>Exemples d’adaptations</summary><p>Un planning visuel, des étapes explicites, une explication préalable d’un changement ou la possibilité de choisir entre plusieurs options peuvent faciliter certaines situations. Les repères sont à construire avec la personne et à ajuster selon leur utilité réelle.</p></details><span class="resource-tag">Vie quotidienne</span></article>
+<article class="resource-card" data-category="parcours" data-search="enfance adolescence parents famille école scolarité apprentissages accompagnement"><span class="card-kicker">05 · Enfance et adolescence</span><h2>Penser un accompagnement personnalisé</h2><p>Les projets d’accompagnement gagnent à tenir compte du fonctionnement, des préférences, des besoins et de l’environnement de l’enfant ou de l’adolescent.</p><details class="resource-more"><summary>Ce que rappelle la HAS</summary><p>Les recommandations publiées par la HAS en 2026 soulignent notamment l’importance d’une évaluation coordonnée, de la place des parents, de la communication et de l’adaptation des lieux de vie, des repères et de l’organisation du temps.</p></details><a class="source-link" href="https://www.has-sante.fr/jcms/p_4522498/fr/trouble-du-spectre-de-l-autisme-tsa-ce-qu-il-est-utile-de-savoir-pour-accompagner-votre-enfant" target="_blank" rel="noopener noreferrer">Guide pratique pour les parents · HAS ↗</a></article>
+<article class="resource-card" data-category="parcours" data-search="adulte vie adulte autonomie logement travail emploi participation sociale projet personnalisé"><span class="card-kicker">06 · Vie adulte</span><h2>Autonomie, choix et participation sociale</h2><p>Le parcours adulte peut concerner le logement, l’activité, les relations, la santé, les loisirs et la participation à la vie sociale.</p><details class="resource-more"><summary>Un accompagnement respectueux</summary><p>Les recommandations de la HAS sur l’accompagnement des adultes mettent l’accent sur le projet personnalisé, l’autonomie, la participation de la personne et les ressources de son environnement. Les choix et préférences de la personne doivent guider les ajustements.</p></details><a class="source-link" href="https://www.has-sante.fr/jcms/c_2006477/fr/jcms/c_2828266/fr/autisme-adulte-recommandations" target="_blank" rel="noopener noreferrer">Recommandations adultes · HAS ↗</a></article>
+</div><p class="empty-state" id="resource-empty" hidden>Aucune ressource ne correspond à cette recherche. Essayez un autre mot-clé ou un autre thème.</p>
+</div></section>
+<section class="official-section"><div class="container official-layout"><div><span class="eyebrow">Aller plus loin</span><h2>Des organismes pour vous informer et vous orienter.</h2><p>Blue Life Harmony est un projet indépendant de sensibilisation. Pour une question individuelle, une orientation ou des informations actualisées, ces services peuvent vous aider.</p></div>
+<div class="official-links">
+<a href="https://www.autismeinfoservice.fr/" target="_blank" rel="noopener noreferrer"><span>ÉCOUTE & ORIENTATION</span><strong>Autisme et TND Info Service</strong><small>Service national gratuit · 0 800 71 40 40 ↗</small></a>
+<a href="https://maisondelautisme.gouv.fr/annuaire-ressources-autisme/" target="_blank" rel="noopener noreferrer"><span>ANNUAIRE NATIONAL</span><strong>Annuaire des ressources autisme</strong><small>Associations, structures et dispositifs ↗</small></a>
+<a href="https://www.has-sante.fr/" target="_blank" rel="noopener noreferrer"><span>RECOMMANDATIONS</span><strong>Haute Autorité de Santé</strong><small>Guides et bonnes pratiques ↗</small></a>
+</div></div></section>
+<div class="resources-disclaimer"><div class="container">Les informations présentées sont générales et pédagogiques. Elles ne constituent ni un outil de dépistage ou de diagnostic, ni un conseil médical, juridique ou administratif personnalisé.</div></div>
 </main>
 <?php require __DIR__ . '/partials/footer.php'; ?>
-</body>
-</html>
+</body></html>
