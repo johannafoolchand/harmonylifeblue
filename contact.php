@@ -1,10 +1,7 @@
 <?php
 declare(strict_types=1);
 
-session_start();
-if (empty($_SESSION['contact_csrf'])) {
-    $_SESSION['contact_csrf'] = bin2hex(random_bytes(32));
-}
+require_once __DIR__ . '/scripts/session.php';
 $errors = [];
 $success = false;
 $name = '';
@@ -15,9 +12,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name'] ?? '');
     $email = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL) ?: '';
     $message = trim($_POST['message'] ?? '');
-    $csrfToken = $_POST['csrf_token'] ?? '';
+    $csrfToken = $_POST['csrf_token'] ?? null;
 
-    if (!is_string($csrfToken) || !hash_equals($_SESSION['contact_csrf'], $csrfToken)) {
+    if (!csrf_is_valid($csrfToken)) {
         $errors[] = 'Votre session a expiré. Actualisez la page puis réessayez.';
     }
     if ($name === '' || mb_strlen($name) > 100) {
@@ -42,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (mail($to, $subject, $body, $headers)) {
             $success = true;
             $name = $email = $message = '';
-            $_SESSION['contact_csrf'] = bin2hex(random_bytes(32));
+            $_SESSION['_csrf_token'] = bin2hex(random_bytes(32));
         } else {
             $errors[] = 'L’envoi du message a échoué. Veuillez réessayer plus tard.';
             error_log('Blue Life Harmony contact email could not be sent.');
@@ -82,7 +79,7 @@ function contact_escape(string $value): string
         <?php if ($success): ?><p class="form-success" role="status">Merci ! Votre message a bien été envoyé.</p><?php endif; ?>
         <?php foreach ($errors as $error): ?><p class="form-error" role="alert"><?= contact_escape($error) ?></p><?php endforeach; ?>
         <form class="contact-form" action="contact.php" method="post">
-          <input type="hidden" name="csrf_token" value="<?= contact_escape($_SESSION['contact_csrf']) ?>">
+          <input type="hidden" name="csrf_token" value="<?= contact_escape(csrf_token()) ?>">
           <div class="form-group"><label for="name">Nom</label><input type="text" id="name" name="name" maxlength="100" autocomplete="name" value="<?= contact_escape($name) ?>" required></div>
           <div class="form-group"><label for="email">Adresse e-mail</label><input type="email" id="email" name="email" maxlength="254" autocomplete="email" value="<?= contact_escape($email) ?>" required></div>
           <div class="form-group"><label for="message">Votre message</label><textarea id="message" name="message" rows="6" minlength="10" maxlength="5000" required><?= contact_escape($message) ?></textarea></div>
