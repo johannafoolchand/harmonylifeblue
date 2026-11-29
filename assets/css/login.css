@@ -1,81 +1,13 @@
-/* Add these styles to your existing CSS file or create a new one and link it to login.php */
-
-/* Login Form Styles */
-.login-page {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  height: 80vh;
-}
-
-.login-container {
-  background-color: var(--color-white);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  padding: 20px;
-  border-radius: 4px;
-  max-width: 400px;
-  width: 100%;
-}
-
-.login-container h2 {
-  font-size: 24px;
-  font-weight: bold;
-  color: var(--color-primary);
-  margin-bottom: 20px;
-}
-
-.form-group {
-  margin-bottom: 20px;
-}
-
-.form-group label {
-  display: block;
-  font-size: 16px;
-  font-weight: bold;
-  color: var(--color-gray);
-  margin-bottom: 5px;
-}
-
-.form-group input {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid var(--color-gray-light);
-  border-radius: 4px;
-  font-size: 16px;
-}
-
-.form-group input:focus {
-  outline: none;
-  border-color: var(--color-primary);
-}
-
-button {
-  background-color: var(--color-accent);
-  color: var(--color-white);
-  border: none;
-  border-radius: 4px;
-  padding: 12px 20px;
-  font-size: 16px;
-  cursor: pointer;
-  width: 100%;
-  transition: background-color 0.3s ease;
-}
-
-button:hover {
-  background-color: var(--color-secondary);
-}
-
-p {
-  font-size: 14px;
-  margin-top: 20px;
-}
-
-a {
-  color: var(--color-secondary);
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
-}
+.auth-page { min-height: 68vh; padding: 72px 20px 88px; display: grid; place-items: center; background: var(--blue-soft); }
+.auth-card { width: min(100%, 460px); padding: 34px; background: white; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+.auth-card h1 { margin-bottom: 10px; font-size: 2rem; }
+.auth-copy { margin-bottom: 24px; color: var(--muted); font-size: .94rem; }
+.auth-card .form-group { margin-bottom: 18px; }
+.auth-card label { display: block; margin-bottom: 7px; color: var(--ink); font-size: .9rem; font-weight: 700; }
+.auth-card input { width: 100%; padding: 13px 14px; border: 1px solid #d8e1e4; border-radius: 10px; background: #fbfcfc; color: var(--ink); }
+.auth-card input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(71,125,158,.13); }
+.auth-card button { width: 100%; min-height: 48px; margin-top: 4px; border: 0; border-radius: 999px; background: var(--navy); color: white; font-weight: 700; cursor: pointer; }
+.auth-card button:hover { background: var(--blue); }
+.auth-switch { margin: 18px 0 0; color: var(--muted); text-align: center; font-size: .9rem; }
+.auth-switch a { color: var(--blue); font-weight: 700; }
+.auth-switch a:hover { text-decoration: underline; text-underline-offset: 4px; }
