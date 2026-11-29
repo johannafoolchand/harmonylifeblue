@@ -2,11 +2,9 @@
 declare(strict_types=1);
 
 session_start();
-
 if (empty($_SESSION['contact_csrf'])) {
     $_SESSION['contact_csrf'] = bin2hex(random_bytes(32));
 }
-
 $errors = [];
 $success = false;
 $name = '';
@@ -32,18 +30,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Votre message doit contenir entre 10 et 5 000 caractères.';
     }
 
-    if ($errors === []) {
-        $to = 'support@bluelifeharmony.com';
+    $to = trim((string) getenv('CONTACT_TO'));
+    $sender = trim((string) getenv('MAIL_FROM'));
+    if ($errors === [] && ($to === '' || $sender === '')) {
+        $errors[] = 'Le formulaire de contact n’est pas encore configuré. Vous pouvez réessayer ultérieurement.';
+        error_log('Blue Life Harmony contact form requires CONTACT_TO and MAIL_FROM environment variables.');
+    } elseif ($errors === []) {
         $subject = 'Nouveau message depuis Blue Life Harmony';
-        $headers = [
-            'From' => 'Blue Life Harmony <support@bluelifeharmony.com>',
-            'Reply-To' => $email,
-            'Content-Type' => 'text/plain; charset=UTF-8',
-        ];
+        $headers = ['From' => $sender, 'Reply-To' => $email, 'Content-Type' => 'text/plain; charset=UTF-8'];
         $body = "Nom : {$name}\nE-mail : {$email}\n\nMessage :\n{$message}";
-        $mailSent = mail($to, $subject, $body, $headers);
-
-        if ($mailSent) {
+        if (mail($to, $subject, $body, $headers)) {
             $success = true;
             $name = $email = $message = '';
             $_SESSION['contact_csrf'] = bin2hex(random_bytes(32));
@@ -53,7 +49,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
-
 function contact_escape(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -62,57 +57,41 @@ function contact_escape(string $value): string
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="assets/img/logo.png">
-    <title>Blue Life Harmony - Contact</title>
-    <link rel="stylesheet" href="assets/css/main.css">
-    <link rel="stylesheet" href="assets/css/contact.css">
-    <script src="assets/js/index.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contactez Blue Life Harmony pour poser une question ou partager une suggestion.">
+  <meta name="theme-color" content="#173b55">
+  <title>Contact — Blue Life Harmony</title>
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/contact.css">
 </head>
 <body>
 <?php require __DIR__ . '/partials/header.php'; ?>
-<main>
-    <section class="contact-section">
-        <div class="contact-container">
-            <h2 class="contact-title">Contactez-nous</h2>
-            <p class="contact-text">
-                Vous avez des questions, des commentaires ou des suggestions ?
-                Nous aimerions avoir de vos nouvelles. Remplissez le formulaire
-                ci-dessous et nous vous répondrons dans les plus brefs délais.
-            </p>
-
-            <?php if ($success): ?>
-                <p class="form-success" role="status">Merci ! Votre message a bien été envoyé.</p>
-            <?php endif; ?>
-
-            <?php foreach ($errors as $error): ?>
-                <p class="form-error" role="alert"><?= contact_escape($error) ?></p>
-            <?php endforeach; ?>
-
-            <form class="contact-form" action="contact.php" method="post">
-                <input type="hidden" name="csrf_token" value="<?= contact_escape($_SESSION['contact_csrf']) ?>">
-                <div class="form-group">
-                    <label for="name">Nom</label>
-                    <input type="text" id="name" name="name" maxlength="100"
-                           autocomplete="name" value="<?= contact_escape($name) ?>" required>
-                </div>
-                <div class="form-group">
-                    <label for="email">E-mail</label>
-                    <input type="email" id="email" name="email" maxlength="254"
-                           autocomplete="email" value="<?= contact_escape($email) ?>" required>
-                </div>
-                <div class="form-group">
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" rows="6" minlength="10"
-                              maxlength="5000" required><?= contact_escape($message) ?></textarea>
-                </div>
-                <div class="form-group">
-                    <button type="submit">Envoyer</button>
-                </div>
-            </form>
-        </div>
-    </section>
+<main id="main-content">
+  <section class="contact-section">
+    <div class="container contact-layout">
+      <div class="contact-intro">
+        <span class="eyebrow">Restons en lien</span>
+        <h1 class="contact-title">Nous contacter</h1>
+        <p class="contact-text">Une question, une remarque ou une idée à partager ? Utilisez le formulaire. Votre message nous aidera à faire évoluer cet espace d’information.</p>
+        <p class="contact-aside">Merci de ne pas transmettre d’informations médicales ou personnelles sensibles dans ce formulaire.</p>
+      </div>
+      <div class="contact-container">
+        <h2>Envoyer un message</h2>
+        <?php if ($success): ?><p class="form-success" role="status">Merci ! Votre message a bien été envoyé.</p><?php endif; ?>
+        <?php foreach ($errors as $error): ?><p class="form-error" role="alert"><?= contact_escape($error) ?></p><?php endforeach; ?>
+        <form class="contact-form" action="contact.php" method="post">
+          <input type="hidden" name="csrf_token" value="<?= contact_escape($_SESSION['contact_csrf']) ?>">
+          <div class="form-group"><label for="name">Nom</label><input type="text" id="name" name="name" maxlength="100" autocomplete="name" value="<?= contact_escape($name) ?>" required></div>
+          <div class="form-group"><label for="email">Adresse e-mail</label><input type="email" id="email" name="email" maxlength="254" autocomplete="email" value="<?= contact_escape($email) ?>" required></div>
+          <div class="form-group"><label for="message">Votre message</label><textarea id="message" name="message" rows="6" minlength="10" maxlength="5000" required><?= contact_escape($message) ?></textarea></div>
+          <div class="form-group"><button type="submit">Envoyer le message <span aria-hidden="true">→</span></button></div>
+        </form>
+        <p class="contact-privacy">Les champs sont nécessaires pour traiter votre demande.</p>
+      </div>
+    </div>
+  </section>
 </main>
 <?php require __DIR__ . '/partials/footer.php'; ?>
 </body>
