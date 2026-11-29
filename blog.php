@@ -7,6 +7,16 @@
 <?php require __DIR__ . '/partials/header.php'; ?>
 <main id="main-content">
 <section class="resources-hero"><div class="container"><span class="eyebrow">La bibliothèque Blue Life Harmony</span><h1>Des ressources pour <em>comprendre</em> et avancer.</h1><p>Explorez les grands thèmes de l’autisme, découvrez des repères pratiques et retrouvez des organismes de référence pour approfondir vos recherches.</p><div class="resource-count"><span>01</span> COMPRENDRE <i></i><span>02</span> S’INFORMER <i></i><span>03</span> AGIR</div></div></section>
+<section class="photo-story" aria-labelledby="photo-story-title">
+<div class="container">
+  <div class="photo-story-heading"><span class="eyebrow">Regards sur l’inclusion</span><h2 id="photo-story-title">Mieux comprendre, ensemble.</h2><p>Quelques images issues de la galerie historique du projet, remises en valeur dans cette nouvelle version.</p></div>
+  <div class="photo-story-grid">
+    <figure class="photo-story-card photo-story-wide"><img src="https://images.unsplash.com/photo-1526739178209-77cd6c6bcf4f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2792&q=80" alt="Scène de vie illustrant les relations humaines"><figcaption>Créer des liens et accueillir les différences</figcaption></figure>
+    <figure class="photo-story-card"><img src="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fA%3D%3D&auto=format&fit=crop&w=2940&q=80" alt="Paysage lumineux, image de la galerie historique"><figcaption>Prendre le temps de regarder autrement</figcaption></figure>
+    <figure class="photo-story-card"><img src="https://www.cfa-espace-concours.fr/wp-content/uploads/2023/03/journee-mondiale-sensibilisation-autisme-scaled.jpg" alt="Visuel de sensibilisation à l’autisme"><figcaption>Sensibiliser pour faire progresser l’inclusion</figcaption></figure>
+  </div>
+</div>
+</section>
 <section class="resources-section"><div class="container">
 <div class="resource-tools" aria-label="Rechercher dans les ressources"><label class="search-label" for="resource-search">Rechercher un sujet</label><input id="resource-search" class="resource-search" type="search" placeholder="Ex. : sensorialité, école, communication…" autocomplete="off">
 <div class="filter-row" role="group" aria-label="Filtrer par thème"><button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">Tout voir</button><button type="button" class="filter-chip" data-filter="comprendre" aria-pressed="false">Comprendre</button><button type="button" class="filter-chip" data-filter="quotidien" aria-pressed="false">Vie quotidienne</button><button type="button" class="filter-chip" data-filter="parcours" aria-pressed="false">Parcours de vie</button><button type="button" class="filter-chip" data-filter="inclusion" aria-pressed="false">Inclusion</button></div><p class="result-count" id="resource-result-count" aria-live="polite">7 ressources affichées</p></div>
