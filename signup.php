@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $lastname = trim($_POST['lastname'] ?? '');
     $email = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
     $password = $_POST['password'] ?? '';
-    if ($firstname === '' || $lastname === '' || !$email || strlen($password) < 12 || strlen($password) > 72 || strlen($email) > 100) {
+    if ($firstname === '' || $lastname === '' || mb_strlen($firstname) > 200 || mb_strlen($lastname) > 200 || !$email || strlen($password) < 12 || strlen($password) > 72 || strlen($email) > 100) {
         $error = 'Vérifiez les champs. Le mot de passe doit contenir entre 12 et 72 octets et l’adresse e-mail ne doit pas dépasser 100 caractères.';
     } else {
         $check = $lien->prepare('SELECT id FROM users WHERE email = ? LIMIT 1');
