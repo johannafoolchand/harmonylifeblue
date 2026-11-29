@@ -15,6 +15,19 @@
 <div class="hero-actions"><a class="button button-primary" href="parcours.php">Trouver mon parcours <span aria-hidden="true">→</span></a><a class="button button-secondary" href="blog.php">Explorer les ressources</a></div>
 <p class="hero-note">PERSONNES CONCERNÉES · PROCHES · PROFESSIONNELS · CURIEUX</p>
 </div></section>
+<section class="video-feature section-soft" aria-labelledby="video-title">
+  <div class="container video-feature-layout">
+    <div class="video-feature-copy">
+      <span class="eyebrow">À découvrir en vidéo</span>
+      <h2 id="video-title">Mon ami Tom</h2>
+      <p>Une vidéo pour ouvrir le dialogue autour de l’autisme et mieux comprendre les personnes concernées.</p>
+      <a class="source-link" href="https://www.youtube.com/watch?v=-eHtZHH1AYQ" target="_blank" rel="noopener noreferrer">Voir la vidéo sur YouTube ↗</a>
+    </div>
+    <div class="video-frame">
+      <iframe src="https://www.youtube.com/embed/-eHtZHH1AYQ" title="Mon ami Tom — vidéo YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
 <section class="section" aria-labelledby="pathways-title"><div class="container">
 <div class="section-heading"><span class="eyebrow">Un point de départ adapté à chacun</span><h2 id="pathways-title">Qu’est-ce qui vous amène ici ?</h2><p>Choisissez le parcours qui correspond le mieux à votre situation. Vous pourrez ensuite explorer les sujets à votre rythme.</p></div>
 <div class="path-grid">
