@@ -29,8 +29,8 @@ $lastname = htmlspecialchars($user['nom'] ?? '', ENT_QUOTES, 'UTF-8');
 </header>
 <main id="main-content" class="dashboard">
   <span style="color:#477d9e;font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase">Espace personnel</span>
-  <h1>Bonjour <?= $firstname ?>.</h1>
-  <p>Bienvenue dans votre espace personnel Blue Life Harmony.</p>
+  <h1>Espace personnel</h1>
+  <p>Bienvenue <?= $firstname ?> <?= $lastname ?>.</p>
   <section class="dashboard-card">
     <h2>Votre espace</h2>
     <p>Votre compte est actif. De nouvelles fonctionnalités pourront être ajoutées ici au fil de l’évolution du projet.</p>
