@@ -1,6 +1,6 @@
 <?php
 session_start();
-include('./scripts/config.php');
+
 if (isset($_SESSION["user"])) {
     header("Location: espaceperso/index.php");
     exit();
