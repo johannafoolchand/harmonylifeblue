@@ -7,6 +7,6 @@ COPY index.php about.php blog.php parcours.php faq.php contact.php login.php log
 COPY assets ./assets
 COPY espaceperso ./espaceperso
 COPY partials ./partials
-COPY scripts/config.php ./scripts/config.php
+COPY scripts/config.php scripts/session.php ./scripts/
 ENV SERVER_NAME=:80 \
     SERVER_ROOT=/app/public
