@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-session_start();
+require_once __DIR__ . '/../scripts/session.php';
 if (!isset($_SESSION['user'])) {
     header('Location: ../login.php');
     exit;
@@ -25,7 +25,7 @@ $lastname = htmlspecialchars($user['nom'] ?? '', ENT_QUOTES, 'UTF-8');
     <img src="assets/img/logo.png" alt="" width="48" height="48">
     <p>Blue <span>Life</span> <span>Harmony</span></p>
   </a>
-  <nav class="user-info" aria-label="Compte"><a href="../logout.php" class="logout-button">Déconnexion</a></nav>
+  <nav class="user-info" aria-label="Compte"><form action="../logout.php" method="post"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token()) ?>"><button type="submit" class="logout-button">Déconnexion</button></form></nav>
 </header>
 <main id="main-content" class="dashboard">
   <span style="color:#477d9e;font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase">Espace personnel</span>
