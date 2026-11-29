@@ -12,4 +12,5 @@ COPY partials ./partials
 COPY scripts/config.php ./scripts/config.php
 
 # FrankenPHP's default Caddy configuration serves /app/public on port 80.
-ENV SERVER_NAME=:80
+ENV SERVER_NAME=:80 \
+    SERVER_ROOT=/app/public
