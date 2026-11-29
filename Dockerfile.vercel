@@ -1,10 +1,15 @@
-# Vercel Container runtime: PHP served by FrankenPHP.
+# PHP 8.4 via FrankenPHP for the Vercel Container runtime.
 FROM dunglas/frankenphp:1-php8.4-bookworm
 
 RUN install-php-extensions mysqli mbstring
 
 WORKDIR /app/public
-COPY . /app/public
+RUN mkdir -p scripts
+COPY index.php about.php blog.php contact.php login.php logout.php signup.php ./
+COPY assets ./assets
+COPY espaceperso ./espaceperso
+COPY partials ./partials
+COPY scripts/config.php ./scripts/config.php
 
-# FrankenPHP's default Caddy configuration serves PHP from /app/public on port 80.
+# FrankenPHP's default Caddy configuration serves /app/public on port 80.
 ENV SERVER_NAME=:80
