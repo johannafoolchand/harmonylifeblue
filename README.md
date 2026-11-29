@@ -24,7 +24,7 @@ A PHP and MySQL website created to raise awareness about autism and promote incl
 - MySQL persistence through MySQLi
 - Member-only personal area
 - Shared page header and footer
-- Contact form with input validation and CSRF token validation
+- Contact, login, and registration forms with input validation and CSRF token validation
 
 ## Architecture
 
@@ -82,10 +82,12 @@ flowchart TD
 - Login and registration queries use prepared statements.
 - Passwords are stored using PHP's password hashing API.
 - Session IDs are regenerated after successful authentication.
+- Shared session settings enable strict mode, HTTP-only cookies, `SameSite=Lax`, and secure cookies when HTTPS is detected.
+- Login, registration, logout, and contact POST requests require session-bound CSRF tokens; logout uses POST rather than a link.
 - User-provided values displayed in the member area are HTML-escaped.
-- The contact form validates input, protects POST submissions with a CSRF token, and uses a fixed sender with the visitor address in `Reply-To`.
+- The contact form validates input and uses a configured sender with the visitor address in `Reply-To`.
 
-This is a learning project, not a production-ready service. Before public deployment, add CSRF protection to the registration and login forms, rate limiting for authentication, secure cookie and HTTPS configuration, and reliable contact-form delivery. The contact form's CSRF check and the registration/login flow are covered by automated integration checks; this does not replace a full security audit. Rotate any database credentials that may have been used in earlier versions of this public repository.
+This remains a small learning project, not a fully hardened production service. Before a public launch, configure HTTPS, database credentials, and reliable mail delivery; add server-side authentication rate limiting and monitoring; and test the deployed instance. Automated checks are useful but do not replace a full security review. Rotate any database credentials that may have been used in earlier versions of this public repository.
 
 ## Database schema
 
@@ -93,7 +95,7 @@ The schema is in `scripts/db.sql`. It uses InnoDB and UTF-8 (`utf8mb4`) so forei
 
 ## Quality checks
 
-GitHub Actions runs PHP syntax checks and a MySQL-backed integration test on pull requests targeting `refacto` and on pushes to `refacto` or feature branches. The integration job exercises registration, access to the member area, logout, login, and rejection of a contact-form POST without a valid CSRF token.
+GitHub Actions runs PHP syntax checks and a MySQL-backed integration test on pull requests targeting `refacto` and on pushes to `refacto` or feature branches. The integration job exercises registration, access to the member area, CSRF-protected logout, login, and contact-form CSRF validation.
 
 Run locally:
 
@@ -110,6 +112,7 @@ find . -type f -name "*.php" -not -path "./vendor/*" -print0 | xargs -0 -n1 php 
 ├── partials/           # Shared header and footer
 ├── scripts/
 │   ├── config.php       # Environment-based database connection
+│   ├── session.php      # Secure session and CSRF helpers
 │   └── db.sql           # Database schema
 ├── .env.example
 ├── index.php
