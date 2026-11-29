@@ -1,59 +1,46 @@
-
 <!DOCTYPE html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="assets/img/logo.png" />
-    <title>Blue Life Harmony - Qui sommes-nous?</title>
-    <link rel="stylesheet" href="assets/css/main.css" />
-    <link rel="stylesheet" href="assets/css/about.css" />
-    <script src="assets/js/index.js"></script>
-  </head>
-  <body>
-  <?php 
-    include('./partials/header.php');
-  ?>
-    <main>
-      <h1 class="about-hero">Bienvenue chez Blue Life Harmony</h1>
-
-      <section class="about-section">
-        <div class="about-container">
-          <h2 class="about-title">Notre histoire</h2>
-          <p class="about-text">
-            Chez Blue Life Harmony, nous croyons en une société inclusive où
-            chaque individu est valorisé et respecté. Notre mission est de
-            sensibiliser le public à l'autisme, un trouble neuro-développemental
-            qui affecte la communication et les interactions sociales des
-            personnes atteintes.
-          </p>
-          <p class="about-text">
-            Notre histoire a commencé il y a plus de dix ans lorsque notre
-            fondateur, John Smith, a été personnellement touché par l'autisme
-            lorsqu'un membre de sa famille a été diagnostiqué. Déterminé à faire
-            une différence, il a créé Blue Life Harmony dans le but d'aider les
-            personnes autistes à s'épanouir et à trouver leur place dans la
-            société.
-          </p>
-          <p class="about-text">
-            Depuis lors, notre équipe dévouée travaille sans relâche pour
-            promouvoir l'inclusion, l'éducation et la compréhension de
-            l'autisme. Nous organisons des événements communautaires, des
-            séminaires éducatifs et des programmes de sensibilisation pour
-            briser les stéréotypes et les préjugés liés à l'autisme.
-          </p>
-          <p class="about-text">
-            Nous croyons que chaque personne autiste a des talents uniques et
-            des contributions précieuses à apporter à notre société. Ensemble,
-            nous pouvons créer un monde où la diversité est célébrée et où tous
-            les individus peuvent s'épanouir.
-          </p>
-        </div>
-      </section>
-    </main>
-    <?php 
-      include('./partials/footer.php');
-    ?>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Découvrez la démarche de Blue Life Harmony autour de la sensibilisation à l'autisme, de la neurodiversité et de l'inclusion.">
+  <meta name="theme-color" content="#173b55">
+  <title>Notre démarche — Blue Life Harmony</title>
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/about.css">
+</head>
+<body>
+<?php require __DIR__ . '/partials/header.php'; ?>
+<main id="main-content">
+  <section class="about-hero">
+    <div class="container">
+      <span class="eyebrow">Qui sommes-nous ?</span>
+      <h1>Faire de la différence une place, pas une barrière.</h1>
+      <p>Blue Life Harmony est un projet de sensibilisation qui souhaite encourager une meilleure compréhension de l’autisme et une société attentive à la diversité des fonctionnements.</p>
+    </div>
+  </section>
+  <section class="about-section">
+    <div class="container about-container">
+      <span class="eyebrow">Notre intention</span>
+      <h2 class="about-title">Une démarche fondée sur le respect et l’inclusion.</h2>
+      <p class="about-text">L’autisme est encore entouré de représentations simplifiées et d’idées reçues. Blue Life Harmony souhaite proposer un espace d’information et de réflexion qui aide chacun à mieux comprendre la diversité des expériences autistiques.</p>
+      <p class="about-text">Nous croyons qu’une société inclusive ne demande pas à tout le monde de fonctionner de la même façon. Elle cherche plutôt à écouter les personnes concernées, à reconnaître leurs besoins et à réduire les obstacles qui limitent leur participation à la vie sociale, scolaire et professionnelle.</p>
+      <p class="about-text">Cette démarche s’adresse à toutes les personnes qui souhaitent s’informer, échanger et contribuer, à leur échelle, à des environnements plus ouverts et plus respectueux.</p>
+      <div class="about-principles">
+        <article class="principle-card"><span class="eyebrow">01 · Écoute</span><h3>Donner la parole</h3><p>Accueillir les vécus et les besoins des personnes concernées, sans parler à leur place.</p></article>
+        <article class="principle-card"><span class="eyebrow">02 · Compréhension</span><h3>Faire évoluer les regards</h3><p>Partager des repères accessibles et encourager les questions plutôt que les préjugés.</p></article>
+        <article class="principle-card"><span class="eyebrow">03 · Inclusion</span><h3>Agir au quotidien</h3><p>Valoriser les ajustements concrets qui permettent à chacun de trouver sa place.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <h2>La compréhension progresse aussi grâce aux échanges.</h2>
+      <a class="button button-primary" href="contact.php">Nous contacter <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+<?php require __DIR__ . '/partials/footer.php'; ?>
+</body>
 </html>
